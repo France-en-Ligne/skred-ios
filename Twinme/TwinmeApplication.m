@@ -181,8 +181,6 @@ static TLFloatConfigIdentifier *audioItemRateConfig;
 static TLBooleanSharedConfigIdentifier *screenLockConfig;
 static TLIntegerConfigIdentifier *timeoutScreenLockConfig;
 static TLBooleanConfigIdentifier *hideLastScreenConfig;
-static TLBooleanConfigIdentifier *allowEphemeralMessageConfig;
-static TLIntegerConfigIdentifier *timeoutEphemeralMessageConfig;
 static TLBooleanConfigIdentifier *hideRecentCallsConfig;
 static TLBooleanConfigIdentifier *spaceOnboardingConfig;
 static TLIntegerConfigIdentifier *showClickToCallDescriptionCountConfig;
@@ -341,8 +339,6 @@ static TLStringConfigIdentifier *reactionOrderConfig;
         
         timeoutScreenLockConfig = [TLIntegerConfigIdentifier defineWithName:TIMEOUT_SCREEN_LOCK uuid:@"24223BA2-822B-4867-B826-AE5430D88A4A" defaultValue:0];
         hideLastScreenConfig = [TLBooleanConfigIdentifier defineWithName:HIDE_LAST_SCREEN uuid:@"579627C5-87B5-403B-A58D-61977DFDD53A" defaultValue:NO];
-        allowEphemeralMessageConfig = [TLBooleanConfigIdentifier defineWithName:ALLOW_EPHEMERAL_MESSAGE uuid:@"7837F336-8422-11EC-A8A3-0242AC120002" defaultValue:NO];
-        timeoutEphemeralMessageConfig = [TLIntegerConfigIdentifier defineWithName:TIMEOUT_EPHEMERAL_MESSAGE uuid:@"585BA89F-86F3-48e0-A07C-C924C50f7C6D" defaultValue:DEFAULT_TIMEOUT_MESSAGE];
         hideRecentCallsConfig = [TLBooleanConfigIdentifier defineWithName:HIDE_RECENT_CALLS uuid:@"D983A4D5-E6E6-43D6-ACD4-1754A4E5AA91" defaultValue:NO];
 
         showClickToCallDescriptionCountConfig = [TLIntegerConfigIdentifier defineWithName:SHOW_CLICK_TO_CALL_DESCRIPTION_COUNT uuid:@"70D0949E-A10f-4156-8D87-EFF914C65962" defaultValue:0];
@@ -977,30 +973,6 @@ static TLStringConfigIdentifier *reactionOrderConfig;
     }
     
     return NO;
-}
-
-//
-// Ephemeral message
-//
-
-- (BOOL)allowEphemeralMessage {
-    
-    return allowEphemeralMessageConfig.boolValue;
-}
-
-- (void)setAllowEphemeralMessageWithState:(BOOL)state {
-    
-    allowEphemeralMessageConfig.boolValue = state;
-}
-
-- (int)getTimeoutEphemeralMessage {
-
-    return timeoutEphemeralMessageConfig.intValue;
-}
-
-- (void)setTimeoutEphemeralMessageWithTime:(int)time {
-    
-    timeoutEphemeralMessageConfig.intValue = time;
 }
 
 - (BOOL)isRecentCallsHidden {

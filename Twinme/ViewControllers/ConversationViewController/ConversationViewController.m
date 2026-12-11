@@ -4447,6 +4447,12 @@ typedef enum {
         self.footerOverlayView.hidden = NO;
         CGFloat headerOverlayHeight = self.headerView.frame.origin.y + self.headerView.frame.size.height;
         self.headerOverlayView.frame = CGRectMake(0, 0, Design.DISPLAY_WIDTH, headerOverlayHeight);
+        
+        UIView *tableBackgroundOverlayView = [[UIView alloc] initWithFrame:self.tableView.bounds];
+        tableBackgroundOverlayView.backgroundColor = Design.BACKGROUND_COLOR_WHITE_OPACITY85;
+        tableBackgroundOverlayView.userInteractionEnabled = NO;
+        self.tableView.backgroundView = tableBackgroundOverlayView;
+        
         self.menuOpen = YES;
         
         [self.replyView showOverlayView];
@@ -4539,6 +4545,7 @@ typedef enum {
         self.navigationBarOverlayView.hidden = YES;
         self.headerOverlayView.hidden = YES;
         self.footerOverlayView.hidden = YES;
+        self.tableView.backgroundView = nil;
         [self.replyView hideOverlayView];
         self.scrollIndicatorOverlayView.hidden = YES;
         self.menuOpen = NO;
@@ -5950,9 +5957,6 @@ typedef enum {
     
     [self updateTextInputbarHeight];
     
-    UIView * headerSpace = [[UIView alloc] initWithFrame:self.headerView.frame];
-    self.tableView.tableFooterView = headerSpace;
-    self.tableView.tableFooterView.backgroundColor = Design.WHITE_COLOR;
     self.tableView.tableHeaderView.backgroundColor = Design.WHITE_COLOR;
     
     self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;

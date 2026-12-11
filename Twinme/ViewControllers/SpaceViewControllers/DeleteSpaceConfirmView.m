@@ -23,6 +23,9 @@ static const int ddLogLevel = DDLogLevelWarning;
 
 #define AVATAR_ROTATION 20
 
+static CGFloat DESIGN_AVATAR_CONTAINER_HEIGHT = 148;
+static CGFloat DESIGN_AVATAR_CONTAINER_MARGIN = 60;
+
 //
 // Interface: DeleteSpaceConfirmView ()
 //
@@ -64,6 +67,12 @@ static const int ddLogLevel = DDLogLevelWarning;
     DDLogVerbose(@"%@ initWithTitle: %@ message: %@ spaceName: %@ spaceStyle: %@ avatar: %@ icon: %@", LOG_TAG, title, message, spaceName, spaceStyle, avatar, icon);
  
     [super initWithTitle:title message:message avatar:avatar icon:icon];
+    
+    self.avatarContainerView.hidden = NO;
+    self.avatarView.hidden = NO;
+    
+    self.avatarContainerViewHeightConstraint.constant = DESIGN_AVATAR_CONTAINER_HEIGHT * Design.HEIGHT_RATIO;
+    self.avatarContainerViewTopConstraint.constant = DESIGN_AVATAR_CONTAINER_MARGIN * Design.HEIGHT_RATIO;;
     
     if (!avatar) {
         self.spaceAvatarLabel.hidden = NO;

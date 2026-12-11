@@ -11,8 +11,8 @@
 
 #include "Pods/Target Support Files/Pods-Skred/Pods-skred.debug.xcconfig"
 
-VERSION_NUMBER=26.2
+VERSION_NUMBER=26.3
 
-BUILD_NUMBER=367
+BUILD_NUMBER=368
 
 GCC_PREPROCESSOR_DEFINITIONS=$(inherited) SKRED

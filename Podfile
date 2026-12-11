@@ -1,5 +1,5 @@
 target 'Skred' do
-platform :ios, '12.0'
+platform :ios, '15.0'
 project 'Twinme.xcodeproj'
 
 pod 'CocoaLumberjack', :path => 'Pods/CocoaLumberjack', inhibit_warnings: true

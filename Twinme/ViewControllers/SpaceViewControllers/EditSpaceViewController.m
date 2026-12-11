@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2019-2024 twinlife SA.
+ *  Copyright (c) 2019-2026 twinlife SA.
  *  SPDX-License-Identifier: AGPL-3.0-only
  *
  *  Contributors:
@@ -275,22 +275,21 @@ static CGFloat DESIGN_COLLECTION_CELL_WIDTH = 70;
         }
         [self setNavigationBarStyle];
         
-        [CATransaction begin];
-        [CATransaction setCompletionBlock:^{
-            ApplicationDelegate *delegate = (ApplicationDelegate *)[[UIApplication sharedApplication] delegate];
-            MainViewController *mainViewController = delegate.mainViewController;
-            TwinmeNavigationController *selectedNavigationController = mainViewController.selectedViewController;
-            EditProfileViewController *editProfileViewController = (EditProfileViewController *)[[UIStoryboard storyboardWithName:@"iPhone" bundle:nil] instantiateViewControllerWithIdentifier:@"EditProfileViewController"];
+        TwinmeNavigationController *navigationController = (TwinmeNavigationController *) self.navigationController;
+        NSMutableArray<UIViewController *> *viewControllers = [navigationController.viewControllers mutableCopy];
+        NSUInteger index = [viewControllers indexOfObjectIdenticalTo:self];
+        if (index != NSNotFound) {
+            EditProfileViewController *editProfileViewController = [[UIStoryboard storyboardWithName:@"iPhone" bundle:nil] instantiateViewControllerWithIdentifier:@"EditProfileViewController"];
             [editProfileViewController initWithSpace:space templateSpace:self.templateSpace];
-            [selectedNavigationController pushViewController:editProfileViewController animated:YES];
-        }];
-        
-        [self.navigationController popToRootViewControllerAnimated:NO];
-
-        [CATransaction commit];
+            UIViewController *rootViewController = viewControllers.firstObject;
+            viewControllers = [NSMutableArray arrayWithObjects:rootViewController, editProfileViewController, nil];
+            [navigationController setViewControllers:viewControllers animated:YES];
+        }
+        [self.editSpaceService dispose];
+        [self.spaceSettingsService dispose];
+    } else {
+        [self finish];
     }
-    
-    [self finish];
 }
 
 - (void)onUpdateSpace:(TLSpace *)space {
