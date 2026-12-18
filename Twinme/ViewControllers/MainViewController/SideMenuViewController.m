@@ -377,7 +377,7 @@ static NSString *WALLET_CELL_IDENTIFIER = @"WalletCellIdentifier";
                 
                 NSString *title = self.uiSpace.space.profile ? TwinmeLocalizedString(@"main_view_add_contact", nil) : TwinmeLocalizedString(@"profile_view_add_profile", nil);
                 [cell bindWithTitle:title hiddenAccessory:NO disableSetting:NO color:Design.FONT_COLOR_DEFAULT];
-                [cell bindWithIcon:[UIImage imageNamed:@"ActionBarAddContact"]];
+                [cell bindWithIcon:[UIImage imageNamed:@"SideMenuAddContact"]];
                 [cell configureContainerWithBackgroundColor:Design.BOTTOM_SHEET_BACKGROUND_COLOR];
                 [cell applyContainerDisplayMode:AbstractTableViewCellContainerDisplayModeFullWidth];
                 cell.separatorView.hidden = YES;

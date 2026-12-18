@@ -93,6 +93,7 @@ targetTemplates:
 
     settings:
       base:
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) ${flavorDefine}"
         PRODUCT_NAME: "$(TARGET_NAME)"
         PRODUCT_BUNDLE_IDENTIFIER: ${bundleId}
         INFOPLIST_FILE: Twinme/${infoPlist}-Info.plist
@@ -192,6 +193,7 @@ targetTemplates:
 
     settings:
       base:
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) ${flavorDefine}"
         PRODUCT_NAME: "$(TARGET_NAME)"
         PRODUCT_BUNDLE_IDENTIFIER: ${bundleId}.NotificationServiceExtension
         INFOPLIST_FILE: NotificationServiceExtension/Info.plist
@@ -275,6 +277,7 @@ targetTemplates:
 
     settings:
       base:
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) ${flavorDefine}"
         PRODUCT_NAME: "$(TARGET_NAME)"
         PRODUCT_BUNDLE_IDENTIFIER: ${bundleId}.ShareExtension
         INFOPLIST_FILE: ShareExtension/Info.plist
@@ -343,6 +346,7 @@ targets:
       - Application
     templateAttributes:
       flavorName: skred
+      flavorDefine: SKRED
       bundleId: mobi.skred.app
       infoPlist: Skred
       entitlements: Skred
@@ -379,6 +383,7 @@ targets:
       - NotificationServiceExtension
     templateAttributes:
       flavorName: skred
+      flavorDefine: SKRED
       bundleId: mobi.skred.app
       entitlements: Skred
       twinlifeTargetName: TwinlifeSkred
@@ -390,6 +395,7 @@ targets:
       - ShareExtension
     templateAttributes:
       flavorName: skred
+      flavorDefine: SKRED
       bundleId: mobi.skred.app
       entitlements: Skred
       twinlifeTargetName: TwinlifeSkred
@@ -409,6 +415,7 @@ targets:
 
     settings:
       base:
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) MYTWINLIFE"
         PRODUCT_NAME: "$(TARGET_NAME)"
         PRODUCT_BUNDLE_IDENTIFIER: Twlinlife.twinmeTests
         GENERATE_INFOPLIST_FILE: YES

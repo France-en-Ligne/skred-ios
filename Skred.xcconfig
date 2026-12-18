@@ -11,8 +11,8 @@
 
 #include "Pods/Target Support Files/Pods-Skred/Pods-skred.debug.xcconfig"
 
-VERSION_NUMBER=26.3
+VERSION_NUMBER=26.4
 
-BUILD_NUMBER=368
+BUILD_NUMBER=370
 
-GCC_PREPROCESSOR_DEFINITIONS=$(inherited) SKRED
+// The flavor define (SKRED, TWINME, MYTWINLIFE) is set for each target in project.yml.

@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2019-2024 twinlife SA.
+ *  Copyright (c) 2019-2026 twinlife SA.
  *  SPDX-License-Identifier: AGPL-3.0-only
  *
  *  Contributors:
@@ -42,9 +42,10 @@ static CGFloat ANIMATION_DURATION = 2.f;
 @property (weak, nonatomic) IBOutlet UIImageView *splashScreenTwinmeImage;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *premiumVersionImageHeightConstraint;
 @property (weak, nonatomic) IBOutlet UIImageView *premiumVersionImage;
-@property (weak, nonatomic) IBOutlet NSLayoutConstraint *updgradeLabelWidthConstraint;
-@property (weak, nonatomic) IBOutlet NSLayoutConstraint *updgradeLabelBottomConstraint;
-@property (weak, nonatomic) IBOutlet UILabel *updgradeLabel;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *upgradeLabelWidthConstraint;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *upgradeLabelBottomConstraint;
+@property (strong, nonatomic) IBOutlet NSLayoutConstraint *upgradeLabelTopConstraint;
+@property (weak, nonatomic) IBOutlet UILabel *upgradeLabel;
 
 @property (nonatomic) ApplicationStateType state;
 @property (nonatomic) BOOL isAnimationFinished;
@@ -121,10 +122,10 @@ static CGFloat ANIMATION_DURATION = 2.f;
     self.state = state;
     
     if (self.state == ApplicationStateTypeUpgrading) {
-        self.updgradeLabel.hidden = NO;
+        self.upgradeLabel.hidden = NO;
     } else if (self.state == ApplicationStateTypeDisabled) {
-        self.updgradeLabel.hidden = NO;
-        self.updgradeLabel.text = TwinmeLocalizedString(@"application_state_disabled", nil);
+        self.upgradeLabel.hidden = NO;
+        self.upgradeLabel.text = TwinmeLocalizedString(@"application_state_disabled", nil);
     } else if (self.isAnimationFinished && (self.state == ApplicationStateTypeReady || self.state == ApplicationStateTypeMigration)) {
         [self checkAnimation];
     }
@@ -135,6 +136,10 @@ static CGFloat ANIMATION_DURATION = 2.f;
 
     self.premiumVersionImage.image = image;
     self.premiumVersionImage.hidden = NO;
+
+    self.upgradeLabelBottomConstraint.active = NO;
+    self.upgradeLabelTopConstraint.priority = UILayoutPriorityRequired;
+    self.upgradeLabelTopConstraint.active = YES;
 }
 
 #pragma mark - Private methods
@@ -159,13 +164,15 @@ static CGFloat ANIMATION_DURATION = 2.f;
     self.splashScreenTwinmeImageWidthConstraint.constant *= Design.WIDTH_RATIO;
     self.splashScreenTwinmeImageHeightConstraint.constant *= Design.HEIGHT_RATIO;
     
-    self.updgradeLabelWidthConstraint.constant *= Design.WIDTH_RATIO;
-    self.updgradeLabelBottomConstraint.constant *= Design.HEIGHT_RATIO;
+    self.upgradeLabelWidthConstraint.constant *= Design.WIDTH_RATIO;
+    self.upgradeLabelBottomConstraint.constant *= Design.HEIGHT_RATIO;
+    self.upgradeLabelTopConstraint.constant *= Design.HEIGHT_RATIO;
+    self.upgradeLabelTopConstraint.active = NO;
     
-    self.updgradeLabel.textColor = [UIColor whiteColor];
-    self.updgradeLabel.font = Design.FONT_REGULAR34;
-    self.updgradeLabel.text = TwinmeLocalizedString(@"application_upgrade", nil);
-    self.updgradeLabel.hidden = YES;
+    self.upgradeLabel.textColor = [UIColor whiteColor];
+    self.upgradeLabel.font = Design.FONT_REGULAR34;
+    self.upgradeLabel.text = TwinmeLocalizedString(@"application_upgrade", nil);
+    self.upgradeLabel.hidden = YES;
     
     self.premiumVersionImageHeightConstraint.constant *= Design.HEIGHT_RATIO;
     self.premiumVersionImage.hidden = YES;

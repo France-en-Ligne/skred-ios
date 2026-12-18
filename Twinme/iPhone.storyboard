@@ -395,7 +395,7 @@
                                 </constraints>
                             </view>
                             <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=".upgrade" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="abW-hG-S9y">
-                                <rect key="frame" x="55" y="1127.5" width="640" height="38.5"/>
+                                <rect key="frame" x="55" y="116" width="640" height="1050"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="640" id="zQn-gT-DYL"/>
                                 </constraints>
@@ -413,6 +413,7 @@
                             <constraint firstItem="abW-hG-S9y" firstAttribute="centerX" secondItem="3Ub-ZV-Ym0" secondAttribute="centerX" id="VuL-bS-62B"/>
                             <constraint firstAttribute="bottom" secondItem="RYs-NO-cLQ" secondAttribute="bottom" id="WOC-E0-ze2"/>
                             <constraint firstItem="3Ub-ZV-Ym0" firstAttribute="bottom" secondItem="abW-hG-S9y" secondAttribute="bottom" constant="100" id="YqK-Ix-q1s"/>
+                            <constraint firstItem="abW-hG-S9y" firstAttribute="top" secondItem="3Ub-ZV-Ym0" secondAttribute="top" priority="999" constant="20" id="c5N-u9-Df4"/>
                             <constraint firstItem="qUU-2G-dcr" firstAttribute="width" secondItem="6Rl-lj-zfd" secondAttribute="width" id="kyk-Aq-rDW"/>
                             <constraint firstItem="RYs-NO-cLQ" firstAttribute="leading" secondItem="6Rl-lj-zfd" secondAttribute="leading" id="pj0-GF-Y0X"/>
                             <constraint firstAttribute="bottom" secondItem="qUU-2G-dcr" secondAttribute="bottom" id="ubr-GM-zsb"/>
@@ -439,9 +440,10 @@
                         <outlet property="splashScreenTwinmeImage" destination="LYp-cx-aD9" id="sOz-cH-2hI"/>
                         <outlet property="splashScreenTwinmeImageHeightConstraint" destination="QZX-dm-Kgy" id="XUw-I1-LZo"/>
                         <outlet property="splashScreenTwinmeImageWidthConstraint" destination="d44-8Q-NXc" id="K1l-h2-LD4"/>
-                        <outlet property="updgradeLabel" destination="abW-hG-S9y" id="EuX-Q9-A9f"/>
-                        <outlet property="updgradeLabelBottomConstraint" destination="YqK-Ix-q1s" id="hZh-OF-3Vt"/>
-                        <outlet property="updgradeLabelWidthConstraint" destination="zQn-gT-DYL" id="nGW-Ar-e4c"/>
+                        <outlet property="upgradeLabel" destination="abW-hG-S9y" id="EuX-Q9-A9f"/>
+                        <outlet property="upgradeLabelBottomConstraint" destination="YqK-Ix-q1s" id="hZh-OF-3Vt"/>
+                        <outlet property="upgradeLabelTopConstraint" destination="c5N-u9-Df4" id="88b-D0-2b4"/>
+                        <outlet property="upgradeLabelWidthConstraint" destination="zQn-gT-DYL" id="nGW-Ar-e4c"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nOu-Ef-elJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -9616,7 +9618,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemTealColor">
-            <color red="0.0" green="0.76470588240000004" blue="0.81568627449999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.76470588235294112" blue="0.81568627450980391" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

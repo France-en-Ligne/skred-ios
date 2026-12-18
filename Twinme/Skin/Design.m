@@ -127,11 +127,10 @@ static UIColor* DESIGN_MENU_REACTION_BACKGROUND_COLOR;
 static UIColor* DESIGN_CUSTOM_TAB_BACKGROUND_COLOR;
 static UIColor* DESIGN_ACTION_BORDER_COLOR;
 static UIColor* DESIGN_ZOOM_COLOR;
+static UIColor* DESIGN_SIDE_MENU_ICON_COLOR;
 static NSArray* DESIGN_BACKGROUND_GRADIENT_COLORS_BLACK;
 
 static NSMutableArray* DESIGN_SPACES_COLOR;
-
-static NSMutableArray* DESIGN_COLORS;
 
 static UIColor* DESIGN_SHADOW_COLOR_DEFAULT;
 
@@ -337,7 +336,8 @@ alpha:1.0]
     DESIGN_ACTION_BORDER_COLOR = [UIColor colorWithRed:84./255. green:84./255. blue:84./255. alpha:1.0];
     DESIGN_TEXTFIELD_POPUP_BACKGROUND_COLOR = [UIColor colorWithRed:213./255. green:215./255. blue:224./255. alpha:0.3];
     DESIGN_ZOOM_COLOR = [UIColor colorWithRed:255./255. green:161./255. blue:0./255. alpha:1.0];
-    
+    DESIGN_SIDE_MENU_ICON_COLOR = [UIColor colorWithRed:132./255. green:141./255. blue:156./255. alpha:1.0];
+        
     UIColor *blackGradientColorStart = [UIColor colorWithRed:0/255. green:0/255. blue:0/255. alpha:0];
     UIColor *blackGradientColorEnd = [UIColor colorWithRed:0/255. green:0/255. blue:0/255. alpha:1.0];
     DESIGN_BACKGROUND_GRADIENT_COLORS_BLACK = @[(id)blackGradientColorStart.CGColor, (id)blackGradientColorEnd.CGColor];
@@ -1135,6 +1135,11 @@ alpha:1.0]
 + (UIColor *)ZOOM_COLOR {
     
     return DESIGN_ZOOM_COLOR;
+}
+
++ (UIColor *)SIDE_MENU_ICON_COLOR {
+    
+    return DESIGN_SIDE_MENU_ICON_COLOR;
 }
 
 + (NSArray *)BACKGROUND_GRADIENT_COLORS_BLACK {
